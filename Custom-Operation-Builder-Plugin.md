@@ -1,9 +1,9 @@
 Operation Plugin
 ======================
-Springfox provides a `OperationBuilderPlugin` to extend the Swagger model at the REST operation (method) level. In this example, we will create a custom method-level annotation to create a new JSON object named `Since`.
+Springfox provides a `OperationBuilderPlugin` to extend the Swagger model at the REST operation level. An operation is considered as an unique combination of a path and a HTTP method. In this example, we will create a custom method-level annotation which will create a new JSON object named `Since`. The new JSON object is not reflected on the Swagger UI.
 
 ## Custom Annotation
-Our example annotation `ApiOperationSince` is at the method-level and has two attributes named `value` and `description`. Both the attributes are of string types.
+Our example annotation `ApiOperationSince` is at the method-level and has two attributes `value` and `description`. Both the attributes are of string type. The `value` of the annotation specifies the product version when the operation was added to the API specification. The `description` is a short description of the release. 
 
 ```java
 @Target(ElementType.METHOD)
@@ -16,7 +16,8 @@ public @interface ApiOperationSince {
 ```
 
 ## Usage
-Here is an example of `ApiOperationSince` used on `create` method of the `TigerController`.
+The `@ApiOperationSince` is used at the operation level. Here is an example of the annotation used on `create` method of the `TigerController`. For example, the `create` operation was added in Release 1.0, the `value` is stated as 1.0. The `description` is a short description of the release. 
+
 ```java
 @ApiOperationSince(value = "1.0", description = "Release 1.0")
 @RequestMapping(method = RequestMethod.POST, value = TIGER_URL,
@@ -69,6 +70,8 @@ public class SinceOperationBuilder implements OperationBuilderPlugin {
 ```
 
 ## Result
+The output of `@ApiOperationSince` will appear as a `Since` JSON object. Here is an example:
+
 ```javascript
 /tigers: {
     post: {
