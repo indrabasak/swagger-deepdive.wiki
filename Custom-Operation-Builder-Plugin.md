@@ -1,9 +1,9 @@
 Operation Plugin
 ======================
-ddddd
+Springfox provides a `OperationBuilderPlugin` to extend the Swagger model at the REST operation (method) level. In this example, we will create a custom method-level annotation to create a new JSON object named `Since`.
 
 ## Custom Annotation
-ddddd
+Our example annotation `ApiOperationSince` is at the method-level and has two attributes named `value` and `description`. Both the attributes are of string types.
 
 ```java
 @Target(ElementType.METHOD)
@@ -12,6 +12,24 @@ public @interface ApiOperationSince {
     String value() default "";
 
     String description() default "";
+}
+```
+
+## Usage
+Here is an example of `ApiOperationSince` used on `create` method of the `TigerController`.
+```java
+@ApiOperationSince(value = "1.0", description = "Release 1.0")
+@RequestMapping(method = RequestMethod.POST, value = TIGER_URL,
+        consumes = MediaType.APPLICATION_JSON_VALUE,
+        produces = MediaType.APPLICATION_JSON_VALUE)
+@ResponseStatus(HttpStatus.CREATED)
+public Tiger create(
+        @ApiParam(value = "Transaction ID as UUID", defaultValue = TYPE_UUID)
+        @RequestHeader(HEADER_TXN_ID) UUID txnId,
+        @ApiParam(value = "ISO formatted Transaction Date", defaultValue = TYPE_ISO_DATE_TIME)
+        @RequestHeader(HEADER_TXN_DATE) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Date txnDate,
+        @RequestBody MenagerieRequest request) {
+    return service.create(request);
 }
 ```
 
@@ -47,24 +65,6 @@ public class SinceOperationBuilder implements OperationBuilderPlugin {
     public boolean supports(DocumentationType documentationType) {
         return true;
     }
-}
-```
-
-## Usage
-
-```java
-@ApiOperationSince(value = "1.0", description = "Release 1.0")
-@RequestMapping(method = RequestMethod.POST, value = TIGER_URL,
-        consumes = MediaType.APPLICATION_JSON_VALUE,
-        produces = MediaType.APPLICATION_JSON_VALUE)
-@ResponseStatus(HttpStatus.CREATED)
-public Tiger create(
-        @ApiParam(value = "Transaction ID as UUID", defaultValue = TYPE_UUID)
-        @RequestHeader(HEADER_TXN_ID) UUID txnId,
-        @ApiParam(value = "ISO formatted Transaction Date", defaultValue = TYPE_ISO_DATE_TIME)
-        @RequestHeader(HEADER_TXN_DATE) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) Date txnDate,
-        @RequestBody MenagerieRequest request) {
-    return service.create(request);
 }
 ```
 
