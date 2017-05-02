@@ -30,7 +30,7 @@ public class SinceOperationBuilder implements OperationBuilderPlugin {
         if (annotation.isPresent() && annotation.get().value() != null) {
             String value = annotation.get().value();
             String description = annotation.get().description();
-            ObjectVendorExtension ext = new ObjectVendorExtension("x-since");
+            ObjectVendorExtension ext = new ObjectVendorExtension("Since");
             if (description != null) {
                 ext.addProperty(
                         new StringVendorExtension("description", description));
@@ -79,7 +79,7 @@ public Tiger create(
         description: "Requires a Tiger name and gender.",
         operationId: "createUsingPOST_2",
         ...
-        since: {
+        Since: {
             description: "Release 1.0",
             value: "1.0"
         }
