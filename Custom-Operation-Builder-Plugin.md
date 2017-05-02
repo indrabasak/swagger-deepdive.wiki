@@ -69,7 +69,7 @@ public class SinceOperationBuilder implements OperationBuilderPlugin {
 }
 ```
 
-## Result
+## Output
 The output of `@ApiOperationSince` will appear as a `Since` JSON object. Here is an example:
 
 ```javascript
