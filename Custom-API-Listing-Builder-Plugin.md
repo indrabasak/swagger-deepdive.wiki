@@ -5,7 +5,7 @@ Springfox provides a `ApiListingBuilderPlugin` to extend the Swagger model at th
 In this example, we will create a custom class-level annotation which will generate a new JSON tag named `Classification` which contains all the grouping information of a menagerie resident (animal or bird). The new tag is not shown on the Swagger UI.
 
 ## Custom Annotation
-Our example annotation `Classification` is at the class-level and has following attributes: `kingdom`, `phylum`, `clazz`, `order`, `family`, `genus`, and `species`. All the attributes are of string type.  
+Our example annotation, `Classification`, is at the class-level and has the following attributes: `kingdom`, `phylum`, `clazz`, `order`, `family`, `genus`, and `species`. All the attributes are of string type.  
 
 ```java
 @Target(ElementType.TYPE)
@@ -31,6 +31,7 @@ public @interface Classification {
 ## Usage
 The `@Classification` is used at the class level. Here is an example of the annotation used on `ElephantController` class with all the details of an elephant taxonomy. 
 
+Given this annotated method,
 ```java
 @RestController
 @Classification(kingdom = "Animalia", phylum = "Chordata", clazz = "Mammalia",
@@ -41,8 +42,23 @@ public class ElephantController {
 }
 ```
 
+The output of `@Classification` will appear like this:
+
+```javascript
+tags:[  
+   {  
+      name:"Classification(phylum=Chordata, genus=Loxodonta, species=Loxodonta africana, family=Elephantidae, clazz=Mammalia, kingdom=Animalia, order=Proboscidea)",
+      description:"Elephant API"
+   },
+   {  
+      name:"A3",
+      description:"Elephant API"
+   }
+]
+```
+
 ## Custom Plugin
-The example class `ClassificationApiListingBuilder` implements `ApiListingBuilderPlugin` interface. In the method `apply`, it check if the controller class is annotated with `@Classification`. If the annotation exists, creates a new tag name will all the attributes specified in the `@Classification`.
+The example class `ClassificationApiListingBuilder` implements the `ApiListingBuilderPlugin` interface. In the method `apply`, it checks if the controller class is annotated with `@Classification`. If the annotation exists, the plugin creates a new tag name with the attributes specified in the `@Classification`.
 
 ```java
 @Component
@@ -77,20 +93,4 @@ public class ClassificationApiListingBuilder implements ApiListingBuilderPlugin 
         builder.tagNames(newTagNames);
     }
 }
-```
-
-## Output
-The output of `@Classification` will appear as a tag. Here is an example:
-
-```javascript
-tags:[  
-   {  
-      name:"Classification(phylum=Chordata, genus=Loxodonta, species=Loxodonta africana, family=Elephantidae, clazz=Mammalia, kingdom=Animalia, order=Proboscidea)",
-      description:"Elephant API"
-   },
-   {  
-      name:"A3",
-      description:"Elephant API"
-   }
-]
 ```
