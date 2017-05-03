@@ -11,6 +11,7 @@ The customization of Springfox and Swagger can be classified into two broad cate
 1. **Custom Swagger UI:** Changes which directly affects the Swagger UI.
    1. [[Multiple Swagger Groups]]
    1. [[Renaming and Sorting REST Controllers]]
+   1. [[Graphical Editing of Request Body]]
 
 1. **Springfox Extension:** Changes affecting the Swagger model (in some cases UI) by extending the Springfox plugins.
    1. [[Custom API Listing Builder Plugin]]
