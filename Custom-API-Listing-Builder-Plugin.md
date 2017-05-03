@@ -5,7 +5,7 @@ Springfox provides a `ApiListingBuilderPlugin` to extend the Swagger model at th
 In this example, we will create a custom class-level annotation which will generate a new JSON tag named `Classification` which contains all the grouping information of a menagerie resident (animal or bird). The new tag is not shown on the Swagger UI.
 
 ## Custom Annotation
-Our example annotation `Classification` is at the class-level and has following attributes: `kingdom`, `phylum`, `clazz`, `order`, `family`, `genus` and `species`. All the attributes are of string type.  
+Our example annotation `Classification` is at the class-level and has following attributes: `kingdom`, `phylum`, `clazz`, `order`, `family`, `genus`, and `species`. All the attributes are of string type.  
 
 ```java
 @Target(ElementType.TYPE)
