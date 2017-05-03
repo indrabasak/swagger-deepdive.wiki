@@ -1,11 +1,11 @@
 API Listing Plugin
 ======================
-Springfox provides a `ApiListingBuilderPlugin` to extend the Swagger model at the REST API resource level. In terms of Spring, any Java class annotated with `@RestController` or `@Controller` annotation.
+Springfox provides a `ApiListingBuilderPlugin` to extend the Swagger model at the REST API resource level. In terms of Spring, a API resource is any Java class annotated with `@RestController` or `@Controller` annotation.
 
-In this example, we will create a custom method-level annotation which will generate a new JSON object named `Since`. The new JSON object is not reflected on the Swagger UI.
+In this example, we will create a custom class-level annotation which will generate a new JSON tag named `Classification` which contains all the grouping information of a menagerie resident (animal or bird). The new tag is not shown on the Swagger UI.
 
 ## Custom Annotation
-Our example annotation `ApiOperationSince` is at the method-level and has two attributes `value` and `description`. Both the attributes are of string type. The `value` of the annotation specifies the product version when the operation was added to the API specification. The `description` is a short description of the release. 
+Our example annotation `Classification` is at the class-level and has following attributes: `kingdom`, `phylum`, `clazz`, `order`, `family`, `genus` and `species`. All the attributes are of string type.  
 
 ```java
 @Target(ElementType.TYPE)
@@ -29,7 +29,7 @@ public @interface Classification {
 ```
 
 ## Usage
-The `@ApiOperationSince` is used at the operation level. Here is an example of the annotation used on `create` method of the `TigerController`. For example, the `create` operation was added in Release 1.0, the `value` is stated as 1.0. The `description` is a short description of the release. 
+The `@Classification` is used at the class level. Here is an example of the annotation used on `ElephantController` class with all the details of an elephant taxonomy. 
 
 ```java
 @RestController
@@ -42,7 +42,7 @@ public class ElephantController {
 ```
 
 ## Custom Plugin
-The example class `SinceOperationBuilder` implements `OperationBuilderPlugin` interface. In the method `apply`, check if the operation is annotated with `@ApiOperationSince`. If the custom annotation exists, creates a new `ObjectVendorExtension` which will generate a new JSON model called `Since`.
+The example class `ClassificationApiListingBuilder` implements `ApiListingBuilderPlugin` interface. In the method `apply`, it check if the controller class is annotated with `@Classification`. If the annotation exists, creates a new tag name will all the attributes specified in the `@Classification`.
 
 ```java
 @Component
@@ -80,7 +80,7 @@ public class ClassificationApiListingBuilder implements ApiListingBuilderPlugin 
 ```
 
 ## Output
-The output of `@ApiOperationSince` will appear as a `Since` JSON object. Here is an example:
+The output of `@Classification` will appear as a tag. Here is an example:
 
 ```javascript
 tags:[  
