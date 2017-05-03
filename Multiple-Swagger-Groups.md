@@ -1,8 +1,8 @@
 Swagger Group
 ======================
-Swagger allows you to group resources under different groups for a project with multiple controllers as in the case of example menagerie project.
+Swagger allows you to categorize resources under different groups for a project with multiple controllers.
 
-Instead of showing all the different REST endpoints in one page, the menagerie endpoints are categorized in two different groups based on their class, i.e., `animal` or `bird`. Each of the group has different `api-docs` URLs and the groups are shown in separate Swagger UI pages.
+Instead of showing all the different REST endpoints in one page, the menagerie endpoints are categorized in two different groups based on their taxonomy class, i.e., `animal` or `bird`. Each of the groups has a different `api-docs` URL and the groups are shown in separate Swagger UI pages.
 
 ## Single Group
 Here is how the Swagger UI looks when all the REST controllers are grouped under group named `menagerie`.
@@ -10,13 +10,13 @@ Here is how the Swagger UI looks when all the REST controllers are grouped under
 [[img/group-menagerie.png]]
 
 ## Multiple Groups
-The menagerie animal and bird controllers are grouped under `animal` and `bird` groups respectively.
+In the case of multiple groups, the menagerie animal and bird controllers are grouped under `animal` and `bird` groups respectively.
 
-Here is the Swagger UI for the `animal` group. The animal `api-docs` can be accessed at, `http://<host>:<port>/v2/api-docs?group=animal`
+Here is the Swagger UI for the `animal` group. The animal `api-docs` is accessed at, `http://<host>:<port>/v2/api-docs?group=animal`
 
 [[img/group-animal.png]]
 
-The Swagger UI for the `bird` group is shown below. The bird `api-docs` can be accessed at, `http://<host>:<port>/v2/api-docs?group=bird`
+The Swagger UI for the `bird` group is shown below. The bird `api-docs` is accessed at, `http://<host>:<port>/v2/api-docs?group=bird`
 
 [[img/group-bird.png]]
 
