@@ -6,25 +6,16 @@ This is an example Springfox example project where different features of Swagger
 
 The menagerie project consist of multiple controllers exposing different REST endpoints: `ElephantController`, `LionController`, `ParrotController`, `TigerController`, and `ToucanController`. The backend services are supported by HSQLDB, a in-memory database, and JPA.
 
-The rest of the document will cover different ways of customizing Springfox and Swagger.
+The customization of Springfox and Swagger can be classified into two broad categories:
 
+1. **Custom Swagger UI:** Changes which directly affects the Swagger UI.
+   1. [[Multiple Swagger Groups]]
+   1. [[Renaming and Sorting REST Controllers]]
 
-1. [Groups](#groups)
-1. [Renaming Controller](#renaming-controller)
+1. **Springfox Extension:** Changes affecting the Swagger model (in some cases UI) by extending the Springfox plugins.
+   1. [[Custom API Listing Builder Plugin]]
+   1. [[Custom Operation Builder Plugin]]
 
-
-## Groups
-ccvvvvbbbbbbb
-ccvvvvbbbbbbb
-ccvvvvbbbbbbb
-ccvvvvbbbbbbb
-ccvvvvbbbbbbb
-
-## Renaming Controller
-xxxxxxxxxxxxxx
-xxxxxxxxxxxxxx
-xxxxxxxxxxxxxx
-xxxxxxxxxxxxxx
 
 
 
