@@ -5,16 +5,20 @@ Swagger allows you to group resources under different groups for a project with 
 Instead of showing all the different REST endpoints in one page, the menagerie endpoints are categorized in two different groups based on their class, i.e., `animal` or `bird`. Each of the group has different `api-docs` URLs and the groups are shown in separate Swagger UI pages.
 
 ## Single Group
+Here is how the Swagger UI when all the REST controllers are grouped in a group named `menagerie`.
 
-ddd
-[[img/group-menagerie.jpg]]
+[[img/group-menagerie.png]]
 
 ## Multiple Groups
-555555
+Here we categorized the menagerie animal controllers in group named `animal` and menagerie birds under a group named `bird`.
 
-[[img/group-animal.jpg]]
+Here is the Swagger UI for the `animal` group. The `api-docs` has the URL, `http://<host>:<port>/v2/api-docs?group=animal`
 
-[[img/group-bird.jpg]]
+[[img/group-animal.png]]
+
+The Swagger UI for the `bird` group is shown below. The `api-docs` has the URL, `http://<host>:<port>/v2/api-docs?group=bird`
+
+[[img/group-bird.png]]
 
 ## Multiple Dockets
 
