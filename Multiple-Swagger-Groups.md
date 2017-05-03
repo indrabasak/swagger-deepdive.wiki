@@ -7,8 +7,14 @@ Instead of showing all the different REST endpoints in one page, the menagerie e
 ## Single Group
 
 ddd
+[[img/group-menagerie.jpg]]
 
 ## Multiple Groups
+555555
+
+[[img/group-animal.jpg]]
+
+[[img/group-bird.jpg]]
 
 ## Multiple Dockets
 
