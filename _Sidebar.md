@@ -4,7 +4,7 @@
 # Custom Swagger UI
 [[Multiple Swagger Groups]]
 
-[[Renaming and Sorting REST Controllers]]
+[[Renaming REST Controller]]
 
 # Springfox Extension
 [[Custom API Listing Builder Plugin]]
