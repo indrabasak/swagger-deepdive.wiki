@@ -4,6 +4,17 @@ Springfox provides a `OperationBuilderPlugin` to extend the Swagger model at the
 
 In this example, we will create a custom method-level annotation which will generate a new JSON object named `Since`. The new JSON object is not reflected on the Swagger UI.
 
+## Maven Dependency Changes
+Make sure to add the `Springfox Spi` library.
+
+```xml
+<dependency>
+    <groupId>io.springfox</groupId>
+    <artifactId>springfox-spi</artifactId>
+    <version>2.6.1</version>
+</dependency>
+```
+
 ## Custom Annotation
 Our example annotation, `ApiOperationSince`, is at the method-level and it has two attributes `value` and `description`. Both the attributes are of string type. The `value` specifies the product version when the operation was added to the API specification. The `description` is a short description of the release. 
 
