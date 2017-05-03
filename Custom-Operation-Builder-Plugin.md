@@ -1,6 +1,8 @@
 Operation Plugin
 ======================
-Springfox provides a `OperationBuilderPlugin` to extend the Swagger model at the REST operation level. An operation is considered as an unique combination of a path and a HTTP method. In this example, we will create a custom method-level annotation which will create a new JSON object named `Since`. The new JSON object is not reflected on the Swagger UI.
+Springfox provides a `OperationBuilderPlugin` to extend the Swagger model at the REST operation level. An operation is considered as an unique combination of a path and a HTTP method. In terms of Spring, any Java method annotated with `@RequestMapping`.
+
+In this example, we will create a custom method-level annotation which will generate a new JSON object named `Since`. The new JSON object is not reflected on the Swagger UI.
 
 ## Custom Annotation
 Our example annotation `ApiOperationSince` is at the method-level and has two attributes `value` and `description`. Both the attributes are of string type. The `value` of the annotation specifies the product version when the operation was added to the API specification. The `description` is a short description of the release. 
@@ -35,6 +37,7 @@ public Tiger create(
 ```
 
 ## Custom Plugin
+The example class `SinceOperationBuilder` implements `OperationBuilderPlugin` interface. In the method `apply`, check if the operation is annotated with `@ApiOperationSince`. If the custom annotation exists, creates a new `ObjectVendorExtension` which will generate a new JSON model called `Since`.
 
 ```java
 @Component
