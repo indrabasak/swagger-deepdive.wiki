@@ -5,7 +5,7 @@ Springfox provides a `OperationBuilderPlugin` to extend the Swagger model at the
 In this example, we will create a custom method-level annotation which will generate a new JSON object named `Since`. The new JSON object is not reflected on the Swagger UI.
 
 ## Custom Annotation
-Our example annotation `ApiOperationSince` is at the method-level and has two attributes `value` and `description`. Both the attributes are of string type. The `value` of the annotation specifies the product version when the operation was added to the API specification. The `description` is a short description of the release. 
+Our example annotation, `ApiOperationSince`, is at the method-level and it has two attributes `value` and `description`. Both the attributes are of string type. The `value` specifies the product version when the operation was added to the API specification. The `description` is a short description of the release. 
 
 ```java
 @Target(ElementType.METHOD)
@@ -19,6 +19,8 @@ public @interface ApiOperationSince {
 
 ## Usage
 The `@ApiOperationSince` is used at the operation level. Here is an example of the annotation used on `create` method of the `TigerController`. For example, the `create` operation was added in Release 1.0, the `value` is stated as 1.0. The `description` is a short description of the release. 
+
+Given this annotated method,
 
 ```java
 @ApiOperationSince(value = "1.0", description = "Release 1.0")
@@ -35,6 +37,27 @@ public Tiger create(
     return service.create(request);
 }
 ```
+
+The output of `@ApiOperationSince` will appear as a `Since` JSON object. Here is an example:
+
+```javascript
+/tigers: {
+    post: {
+        tags: [
+            "A2"
+        ],
+        summary: "Creates a Tiger.",
+        description: "Requires a Tiger name and gender.",
+        operationId: "createUsingPOST_2",
+        ...
+        Since: {
+            description: "Release 1.0",
+            value: "1.0"
+        }
+    }
+}
+```
+
 
 ## Custom Plugin
 The example class `SinceOperationBuilder` implements `OperationBuilderPlugin` interface. In the method `apply`, check if the operation is annotated with `@ApiOperationSince`. If the custom annotation exists, creates a new `ObjectVendorExtension` which will generate a new JSON model called `Since`.
@@ -68,27 +91,6 @@ public class SinceOperationBuilder implements OperationBuilderPlugin {
     @Override
     public boolean supports(DocumentationType documentationType) {
         return true;
-    }
-}
-```
-
-## Output
-The output of `@ApiOperationSince` will appear as a `Since` JSON object. Here is an example:
-
-```javascript
-/tigers: {
-    post: {
-        tags: [
-            "A2"
-        ],
-        summary: "Creates a Tiger.",
-        description: "Requires a Tiger name and gender.",
-        operationId: "createUsingPOST_2",
-        ...
-        Since: {
-            description: "Release 1.0",
-            value: "1.0"
-        }
     }
 }
 ```
