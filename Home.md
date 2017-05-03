@@ -12,12 +12,12 @@ The menagerie application is based on **Springfox 2.6.1** version. To begin with
 <dependency>
     <groupId>io.springfox</groupId>
     <artifactId>springfox-swagger2</artifactId>
-    <version>${swagger.version}</version>
+    <version>2.6.1</version>
 </dependency>
 <dependency>
     <groupId>io.springfox</groupId>
     <artifactId>springfox-swagger-ui</artifactId>
-    <version>${swagger.version}</version>
+    <version>2.6.1</version>
 </dependency>
 ```
 As we go over different examples, we will add or remove dependencies as needed.
