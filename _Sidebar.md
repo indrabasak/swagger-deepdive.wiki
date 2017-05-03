@@ -8,6 +8,10 @@
 
 [[Graphical Editing of Request Body]]
 
+[[Custom Swagger Images]]
+
+[[Skinning Swagger]]
+
 # Springfox Extension
 [[Custom API Listing Builder Plugin]]
 
