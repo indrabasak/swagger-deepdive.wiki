@@ -1,4 +1,7 @@
-Welcome to the swagger-deepdive wiki!
+![](./img/menagerie.jpg)
+
+Swagger Deep Dive
+======================
 
 1. [Groups](#groups)
 1. [Renaming Controller](#renaming-controller)
