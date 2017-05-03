@@ -1,22 +1,27 @@
 Swagger Group
 ======================
-Swagger allows you to group resources under different groups for a project with multiple controllers as in the case of example menagerie project.
+Swagger allows you to categorize resources under different groups for a project with multiple controllers.
 
-Instead of showing all the different REST endpoints in one page, the menagerie endpoints are categorized in two different groups based on their class, i.e., `animal` or `bird`. Each of the group has different `api-docs` URLs and the groups are shown in separate Swagger UI pages.
+Instead of showing all the different REST endpoints in one page, the menagerie endpoints are categorized in two different groups based on their taxonomy class, i.e., `animal` or `bird`. Each of the groups has a different `api-docs` URL and the groups are shown in separate Swagger UI pages.
 
 ## Single Group
+Here is how the Swagger UI looks when all the REST controllers are grouped under group named `menagerie`.
 
-ddd
-[[img/group-menagerie.jpg]]
+[[img/group-menagerie.png]]
 
 ## Multiple Groups
-555555
+In the case of multiple groups, the menagerie animal and bird controllers are grouped under `animal` and `bird` groups respectively.
 
-[[img/group-animal.jpg]]
+Here is the Swagger UI for the `animal` group. The animal `api-docs` is accessed at, `http://<host>:<port>/v2/api-docs?group=animal`
 
-[[img/group-bird.jpg]]
+[[img/group-animal.png]]
+
+The Swagger UI for the `bird` group is shown below. The bird `api-docs` is accessed at, `http://<host>:<port>/v2/api-docs?group=bird`
+
+[[img/group-bird.png]]
 
 ## Multiple Dockets
+Springfox provides `Docket` class to configure the REST controllers. Docket acts as  the primary interface into the `swagger-springmvc` framework. In the menagerie example, animal and bird controllers are kept in separate packages and each of the package has a separate Docket bean. The `exactPackage` method picks up all the controller classes within a given package. The Docket beans are declared in the `SwaggerConfiguration` class.
 
 ```java
 @Configuration
