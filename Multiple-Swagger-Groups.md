@@ -5,22 +5,23 @@ Swagger allows you to group resources under different groups for a project with 
 Instead of showing all the different REST endpoints in one page, the menagerie endpoints are categorized in two different groups based on their class, i.e., `animal` or `bird`. Each of the group has different `api-docs` URLs and the groups are shown in separate Swagger UI pages.
 
 ## Single Group
-Here is how the Swagger UI when all the REST controllers are grouped in a group named `menagerie`.
+Here is how the Swagger UI looks when all the REST controllers are grouped under group named `menagerie`.
 
 [[img/group-menagerie.png]]
 
 ## Multiple Groups
-Here we categorized the menagerie animal controllers in group named `animal` and menagerie birds under a group named `bird`.
+The menagerie animal and bird controllers are grouped under `animal` and `bird` groups respectively.
 
-Here is the Swagger UI for the `animal` group. The `api-docs` has the URL, `http://<host>:<port>/v2/api-docs?group=animal`
+Here is the Swagger UI for the `animal` group. The animal `api-docs` can be accessed at, `http://<host>:<port>/v2/api-docs?group=animal`
 
 [[img/group-animal.png]]
 
-The Swagger UI for the `bird` group is shown below. The `api-docs` has the URL, `http://<host>:<port>/v2/api-docs?group=bird`
+The Swagger UI for the `bird` group is shown below. The bird `api-docs` can be accessed at, `http://<host>:<port>/v2/api-docs?group=bird`
 
 [[img/group-bird.png]]
 
 ## Multiple Dockets
+Springfox provides `Docket` class to configure the REST controllers. Docket acts as  the primary interface into the `swagger-springmvc` framework. In the menagerie example, animal and bird controllers are kept in separate packages and each of the package has a separate Docket bean. The `exactPackage` method picks up all the controller classes within a given package. The Docket beans are declared in the `SwaggerConfiguration` class.
 
 ```java
 @Configuration
