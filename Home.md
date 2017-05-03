@@ -1,4 +1,4 @@
-![](./img/menagerie.jpg)
+[[img/menagerie.jpg]]
 
 Swagger Deep Dive
 ======================
