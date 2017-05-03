@@ -31,7 +31,7 @@ public @interface Classification {
 ## Usage
 The `@Classification` is used at the class level. Here is an example of the annotation used on `ElephantController` class with all the details of an elephant taxonomy. 
 
-Given this annotated method,
+Given this annotated class,
 ```java
 @RestController
 @Classification(kingdom = "Animalia", phylum = "Chordata", clazz = "Mammalia",
