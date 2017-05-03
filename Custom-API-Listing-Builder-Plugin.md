@@ -1,6 +1,6 @@
 API Listing Plugin
 ======================
-Springfox provides a `ApiListingBuilderPlugin` to extend the Swagger model at the REST operation level. An operation is considered as an unique combination of a path and a HTTP method. In terms of Spring, any Java method annotated with `@RequestMapping`.
+Springfox provides a `ApiListingBuilderPlugin` to extend the Swagger model at the REST API resource level. In terms of Spring, any Java class annotated with `@RestController` or `@Controller` annotation.
 
 In this example, we will create a custom method-level annotation which will generate a new JSON object named `Since`. The new JSON object is not reflected on the Swagger UI.
 
