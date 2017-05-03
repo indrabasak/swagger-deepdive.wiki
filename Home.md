@@ -6,7 +6,7 @@ This is an example Springfox example project where different features of Swagger
 
 The menagerie project consist of multiple controllers exposing different REST endpoints: `ElephantController`, `LionController`, `ParrotController`, `TigerController`, and `ToucanController`. The backend services are supported by HSQLDB, a in-memory database, and JPA.
 
-The customization of Springfox and Swagger can be classified into two broad categories:
+The menagerie application is based on **Springfox 2.6.1** version. The customization of Springfox and Swagger can be classified into two broad categories:
 
 1. **Custom Swagger UI:** Changes which directly affects the Swagger UI.
    1. [[Multiple Swagger Groups]]
