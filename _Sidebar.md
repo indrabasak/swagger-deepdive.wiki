@@ -6,6 +6,8 @@
 
 [[Renaming and Sorting REST Controllers]]
 
+[[Graphical Editing of Request Body]]
+
 # Springfox Extension
 [[Custom API Listing Builder Plugin]]
 
