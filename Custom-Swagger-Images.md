@@ -11,6 +11,8 @@ Clicking the logo or the title takes you to the `swagger.io` site. Once you navi
 ## Customizing Logo and Favicon
 If you desire to customize the default images, create a folder named `images` under `resources`. Create four images and copy them to `images` folder as shown below: 
 
+[[img/images-folder.png]]
+
 Remove the `springfox-swagger-ui` maven dependency from your `pom.xml`.
 ```xml
 <!--
