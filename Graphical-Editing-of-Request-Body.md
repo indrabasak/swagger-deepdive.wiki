@@ -1,7 +1,6 @@
 Request
 ======================
-If a REST operation requires a request body as JSON body, the Swagger requires an input stream looking like a normal 
-JSON object. For example, in the case of `Lion API`, the `POST` operation requires a JSON body looking something like this:
+If a REST operation consumes a request body as JSON, the Swagger requires the input to be a JSON string. In the case of `Lion API`, the `POST` operation expecting a JSON request body would like:
 ```javascript
 {
     "name": "Simba", 
@@ -16,10 +15,9 @@ The corresponding Swagger UI will look like:
 
 ## Graphical Editor
 This becomes relatively painful if the JSON request body is complex. Springfox provides `UiConfiguration` class to 
-manipulate the look and feel of the UI in a limited way. Setting the jsonEditor` input parameter to `true` turns the 
-request body into a graphical view.
+manipulate the look and feel of the UI in a limited way. Setting the `jsonEditor` input parameter to `true` turns the request body into a graphical view.
 
-The `UiConfiguration` is declared in the `SwaggerConfiguration` class.
+Here is an example of `UiConfiguration` bean declared in the `SwaggerConfiguration` class.
 ```java
 @Configuration
 @EnableSwagger2
@@ -39,5 +37,5 @@ public class SwaggerConfiguration {
 }
 ```
 
-Give this UI configuration, the Swagger UI for `POST` operation of the `Lion API` will look like:
+Give this configuration, the Swagger UI for `POST` operation of the `Lion API` will look like:
 [[img/graphical-request-body.png]]
