@@ -34,6 +34,7 @@ The customization of Springfox and Swagger can be classified into two broad cate
 1. **Springfox Extension:** Changes affecting the Swagger model (in some cases UI) by extending the Springfox plugins.
    1. [[Custom API Listing Builder Plugin]]
    1. [[Custom Operation Builder Plugin]]
+   1. [[Custom Parameter Builder Plugin]]
 
 
 

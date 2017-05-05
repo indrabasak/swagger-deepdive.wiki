@@ -16,3 +16,5 @@
 [[Custom API Listing Builder Plugin]]
 
 [[Custom Operation Builder Plugin]]
+
+[[Custom Parameter Builder Plugin]]
