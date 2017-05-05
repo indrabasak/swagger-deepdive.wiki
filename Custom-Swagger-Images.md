@@ -52,8 +52,7 @@ Add the following `maven-dependency-plugin` plugin to your `pom.xml`. It downloa
 </plugin>
 ```
 
-Add the `Replacing Images Task` task to `maven-antrun-plugin` plugin as shown below. The `Replacing images` task
-copies all the image files from the `images` folder under `resources` directory to `target/classes/META-INF/resources/webjars/springfox-swagger-ui/images`. This replaces all the old images.
+Add the following `maven-antrun-plugin` plugin task to copy all the image files from the `images` folder under the `resources` directory to `target/classes/META-INF/resources/webjars/springfox-swagger-ui/images` directory. This replaces all the old images.
 
 ```xml
 <plugin>
@@ -88,7 +87,8 @@ Add the following `maven-antrun-plugin` plugin task to replace `Swagger` text to
 
 ```xml
 <echo>Rename Title Task</echo>
-<replace token="&quot;logo__title&quot;&gt;swagger" value="&quot;logo__title&quot;&gt;Menagerie" 
+<replace token="&quot;logo__title&quot;&gt;swagger" 
+        value="&quot;logo__title&quot;&gt;Menagerie" 
         dir="${project.build.directory}/classes/META-INF/resources">
     <include name="swagger-ui.html"/>
 </replace>
@@ -98,11 +98,13 @@ Add the following `maven-antrun-plugin` plugin task to replace `Swagger` text to
 Add the following `maven-antrun-plugin` plugin task to disable `swagger.io` link:
 
 ```xml
-<replace token="http://swagger.io" value="" dir="${project.build.directory}/classes/META-INF/resources">
+<replace token="http://swagger.io" value="" 
+        dir="${project.build.directory}/classes/META-INF/resources">
     <include name="swagger-ui.html"/>
 </replace>
 ```
 
+After all the changes, `maven-antrun-plugin` plugin looks like:
 
 ```xml
 <plugin>
@@ -125,11 +127,13 @@ Add the following `maven-antrun-plugin` plugin task to disable `swagger.io` link
                             </fileset>
                         </copy>
                         <echo>Rename Title Task</echo>
-                        <replace token="&quot;logo__title&quot;&gt;swagger" value="&quot;logo__title&quot;&gt;Menagerie" dir="${project.build.directory}/classes/META-INF/resources">
+                        <replace token="&quot;logo__title&quot;&gt;swagger" value="&quot;logo__title&quot;&gt;Menagerie" 
+                                dir="${project.build.directory}/classes/META-INF/resources">
                             <include name="swagger-ui.html"/>
                         </replace>
                         <echo>Disasbling swagger.io Link Task</echo>
-                        <replace token="http://swagger.io" value="" dir="${project.build.directory}/classes/META-INF/resources">
+                        <replace token="http://swagger.io" value="" 
+                                dir="${project.build.directory}/classes/META-INF/resources">
                             <include name="swagger-ui.html"/>
                         </replace>
                     </sequential>
@@ -139,8 +143,10 @@ Add the following `maven-antrun-plugin` plugin task to disable `swagger.io` link
     </executions>
 </plugin>
 ```
+
+Here is the new Swagger front page with new custom logo and title:
 [[img/custom-swagger-image.png]]
 
-TODO
+Here is new custom favicon:
 
 [[img/custom-swagger-fav-icon.png]]
