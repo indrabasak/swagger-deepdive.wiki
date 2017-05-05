@@ -9,16 +9,20 @@ Clicking the logo or the title takes you to the `swagger.io` site. Once you navi
 [[img/default-swagger-fav-icon.png]]
 
 ## Customizing Logo and Favicon
+If you desire to customize the default images, create a folder named `images` under `resources`. Create four images and copy them to `images` folder as shown below: 
 
+Remove the `springfox-swagger-ui` maven dependency from your `pom.xml`.
 ```xml
 <!--
 <dependency>
     <groupId>io.springfox</groupId>
     <artifactId>springfox-swagger-ui</artifactId>
-    <version>${swagger.version}</version>
+    <version>2.6.1</version>
 </dependency>
  -->       
 ```
+
+Add the following `maven-dependency-plugin` plugin to your `pom.xml`. It downloads `springfox-swagger-ui` jar and unpacks it in the `classes` folder under `target` directory.
 
 ```xml
 <plugin>
@@ -48,7 +52,8 @@ Clicking the logo or the title takes you to the `swagger.io` site. Once you navi
 </plugin>
 ```
 
-TODO 
+Add the `Replacing Images Task` task to `maven-antrun-plugin` plugin as shown below. The `Replacing images` task
+copies all the image files from the `images` folder under `resources` directory to `target/classes/META-INF/resources/webjars/springfox-swagger-ui/images`. This replaces all the old images.
 
 ```xml
 <plugin>
@@ -64,17 +69,66 @@ TODO
             <configuration>
                 <tasks>
                     <sequential>
-                        <echo>Replacing images</echo>
+                        <echo>Replacing Images Task</echo>
                         <copy todir="${project.build.directory}/classes/META-INF/resources/webjars/springfox-swagger-ui/images">
                             <fileset dir="${project.build.directory}/classes/images">
                                 <include name="**"/>
                             </fileset>
                         </copy>
-                        <echo>Rename swagger to Menagerie</echo>
+                    </sequential>
+                </tasks>
+            </configuration>
+        </execution>
+    </executions>
+</plugin>
+```
+
+## Renaming the Title
+Add the following `maven-antrun-plugin` plugin task to replace `Swagger` text to `Menagerie`.
+
+```xml
+<echo>Rename Title Task</echo>
+<replace token="&quot;logo__title&quot;&gt;swagger" value="&quot;logo__title&quot;&gt;Menagerie" 
+        dir="${project.build.directory}/classes/META-INF/resources">
+    <include name="swagger-ui.html"/>
+</replace>
+```
+
+## Disabling the Link
+Add the following `maven-antrun-plugin` plugin task to disable `swagger.io` link:
+
+```xml
+<replace token="http://swagger.io" value="" dir="${project.build.directory}/classes/META-INF/resources">
+    <include name="swagger-ui.html"/>
+</replace>
+```
+
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-antrun-plugin</artifactId>
+    <version>1.8</version>
+    <executions>
+        <execution>
+            <phase>prepare-package</phase>
+            <goals>
+                <goal>run</goal>
+            </goals>
+            <configuration>
+                <tasks>
+                    <sequential>
+                        <echo>Replacing Images Task</echo>
+                        <copy todir="${project.build.directory}/classes/META-INF/resources/webjars/springfox-swagger-ui/images">
+                            <fileset dir="${project.build.directory}/classes/images">
+                                <include name="**"/>
+                            </fileset>
+                        </copy>
+                        <echo>Rename Title Task</echo>
                         <replace token="&quot;logo__title&quot;&gt;swagger" value="&quot;logo__title&quot;&gt;Menagerie" dir="${project.build.directory}/classes/META-INF/resources">
                             <include name="swagger-ui.html"/>
                         </replace>
-                        <echo>Replace swagger.io link to blank</echo>
+                        <echo>Disasbling swagger.io Link Task</echo>
                         <replace token="http://swagger.io" value="" dir="${project.build.directory}/classes/META-INF/resources">
                             <include name="swagger-ui.html"/>
                         </replace>
@@ -85,8 +139,6 @@ TODO
     </executions>
 </plugin>
 ```
-TODO
-
 [[img/custom-swagger-image.png]]
 
 TODO
