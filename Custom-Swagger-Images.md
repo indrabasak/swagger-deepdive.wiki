@@ -1,11 +1,14 @@
-fffff
-
+Swagger Default Look and Feel
+===================================
+The Swagger front page header comes with a green background with a Swagger logo and a `Swagger` text as the title.
 
 [[img/default-swagger-image.png]]
 
-TODO
+Clicking the logo or the title takes you to the `swagger.io` site. Once you navigate form the front page to another tab on your browser, the Swagger tab displays the Swagger logo as the `favicon`. 
 
 [[img/default-swagger-fav-icon.png]]
+
+## Customizing Logo and Favicon
 
 ```xml
 <!--
