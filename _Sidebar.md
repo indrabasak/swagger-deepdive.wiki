@@ -10,7 +10,7 @@
 
 [[Custom Swagger Images]]
 
-[[Skinning Swagger]]
+[[Skinning Swagger with Swagger UI Themes]]
 
 # Springfox Extension
 [[Custom API Listing Builder Plugin]]
