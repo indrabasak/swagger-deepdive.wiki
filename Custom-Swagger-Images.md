@@ -85,7 +85,7 @@ Add the following `maven-antrun-plugin` plugin task to copy all the image files 
 ```
 
 ## Renaming the Title
-Add the following `maven-antrun-plugin` plugin task to replace `Swagger` text to `Menagerie`.
+Add the following `maven-antrun-plugin` plugin task to replace the `Swagger` text to `Menagerie`.
 
 ```xml
 <echo>Rename Title Task</echo>
@@ -97,7 +97,7 @@ Add the following `maven-antrun-plugin` plugin task to replace `Swagger` text to
 ```
 
 ## Disabling the Link
-Add the following `maven-antrun-plugin` plugin task to disable `swagger.io` link:
+Add the following `maven-antrun-plugin` plugin task to disable the `swagger.io` link:
 
 ```xml
 <replace token="http://swagger.io" value="" 
@@ -146,9 +146,9 @@ After all the changes, `maven-antrun-plugin` plugin looks like:
 </plugin>
 ```
 
-Here is the new Swagger front page with new custom logo and title:
+Here is the new Swagger front page with the new custom logo and title:
 [[img/custom-swagger-image.png]]
 
-Here is new custom favicon:
+Here is the new custom favicon:
 
 [[img/custom-swagger-fav-icon.png]]
